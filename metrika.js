@@ -24,3 +24,17 @@ ym(114728390,'init',{
     accurateTrackBounce:true,
     trackLinks:true
 });
+
+// Track clicks on Wildberries links across all site pages.
+document.addEventListener('click', function(event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest('a[href]') : null;
+    if (!link) return;
+    var url;
+    try { url = new URL(link.href, location.href); } catch (error) { return; }
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+    if (url.hostname !== 'wildberries.ru' && !url.hostname.endsWith('.wildberries.ru')) return;
+    if (typeof window.ym === 'function') {
+        window.ym(114728390, 'reachGoal', 'wb_click');
+    }
+}, true);
